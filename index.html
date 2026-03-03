@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Typing Speed Game</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;700;900&display=swap" />
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+	<!-- PAGE WRAPPER (fade system) -->
+	<div id="pageWrapper">
+
+		<!-- ===== PAGE 1: LOBBY ===== -->
+		<div class="page active" id="page1">
+			<div class="page-inner">
+				<div class="lobby-layout">
+
+					<!-- Leaderboard (ซ้าย) -->
+					<div class="leaderboard-section">
+						<div class="glass-card rounded-3xl p-10 shadow-2xl flex flex-col bg-white">
+							<div class="leaderboard-title">👑 LEADER BOARD</div>
+							<div id="highScoreDisplay" class="hs-display"></div>
+							<table class="lb-table">
+								<thead>
+									<tr>
+										<th>Rank</th>
+										<th>Player</th>
+										<th>Time</th>
+									</tr>
+								</thead>
+								<tbody id="leaderboardBody"></tbody>
+							</table>
+							<div id="emptyMessage" class="empty-msg" style="display:none">
+								No records yet. Be the first champion!
+							</div>
+						</div>
+						<div class="flex justify-center mt-4">
+							<button id="clearLeaderboard" class="clear-btn">🗘</button>
+						</div>
+					</div>
+
+					<!-- Name Input (กลาง/ขวา) -->
+					<div class="lobby-center">
+						<div class="lobby-title">⌨️ Typing Speed Game</div>
+						<div class="lobby-sub">พิมพ์ให้เร็วที่สุด!</div>
+						<input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name and press Enter"
+                maxlength="10"
+                class="lobby-name-input"
+              />
+						<div id="nameError" style="display:none" class="name-error">กรุณากรอกชื่อก่อน (ไม่เกิน 10
+							ตัวอักษร)</div>
+						<button id="startGameBtn" class="lobby-start-btn">🚀 เริ่มเกม</button>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== PAGE 2: GAME ===== -->
+		<div class="page" id="page2">
+			<div class="page-inner">
+				<div class="game-layout">
+					<div id="gameBadge" class="game-badge"></div>
+					<div id="highlightedText" class="highlighted-text-box"></div>
+					<input
+              type="text"
+              id="typeBox"
+              placeholder="Timer starts automatically when you begin typing"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              disabled
+              class="type-input"
+            />
+					<div id="charStats" class="char-stats"></div>
+					<div id="timerDisplay" class="timer-bar">
+						<span class="timer-icon">⏱️</span>
+						<span id="timerValue" class="timer-value">0.00</span>
+						<span class="timer-unit">seconds</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===== PAGE 3: RESULT ===== -->
+		<div class="page" id="page3">
+			<div class="page-inner">
+				<div class="result-layout">
+
+					<div class="result-title">🏁 ผลการแข่งขัน</div>
+
+					<!-- การ์ดผลของตัวเอง -->
+					<div id="resultMyCard" class="result-my-card"></div>
+
+					<!-- คนที่อยู่เหนือ 1 อันดับ -->
+					<div id="resultAboveCard" class="result-above-wrap"></div>
+
+					<!-- Top 10 Table -->
+					<div class="result-table-wrap">
+						<div class="result-table-title">📋 Top 10</div>
+						<table class="result-table">
+							<thead>
+								<tr>
+									<th>Rank</th>
+									<th>Player</th>
+									<th>Time</th>
+								</tr>
+							</thead>
+							<tbody id="resultLeaderboardBody"></tbody>
+						</table>
+					</div>
+
+					<button id="backToLobbyBtn" class="back-btn">🔄 เล่นใหม่</button>
+				</div>
+			</div>
+		</div>
+
+	</div><!-- /pageWrapper -->
+
+	<!-- Countdown Overlay -->
+	<div id="myCountdownDisplay" style="display:none">
+		<div class="my-countdown" id="countdownEl"></div>
+	</div>
+
+	<!-- Audio -->
+	<audio id="typeSound"
+		src="https://cdn.shopify.com/s/files/1/0328/6034/0364/files/keyboard-sound-game.mp3?v=1748939554"
+		preload="auto"></audio>
+	<audio id="endSound" src="https://cdn.shopify.com/s/files/1/0328/6034/0364/files/ding-126626.mp3?v=1748938227"
+		preload="auto"></audio>
+	<audio id="countdownSound"
+		src="https://cdn.shopify.com/s/files/1/0617/5208/2614/files/321-go-8-bit-video-game-sound-version-1-145007.mp3?v=1749198351"
+		preload="auto"></audio>
+	<audio id="applauseSound"
+		src="https://cdn.shopify.com/s/files/1/0617/5208/2614/files/applause-cheer-236786.mp3?v=1749198415"
+		preload="auto"></audio>
+	<audio id="roastSound"
+		src="https://cdn.shopify.com/s/files/1/0617/5208/2614/files/c1d8b333840fe38656f73188d2ea28f9.mp3?v=1749205956"
+		preload="auto"></audio>
+
+	<script src="script.js"></script>
+</body>
+
+</html>
